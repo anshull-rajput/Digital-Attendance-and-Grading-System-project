@@ -1,35 +1,38 @@
 # Digital Attendance and Grading System
 
-A DBMS mini project implemented using **MySQL 8.0** and SQL. It replaces manual attendance registers and spreadsheet-based gradebooks with a normalized relational database.
+A DBMS mini project implemented using **MySQL 8.0**, SQL and a local **PHP frontend (XAMPP)**. It manages attendance and grade records using a normalized relational database.
 
 ## Features
 - Seven core tables: departments, faculty, students, courses, enrollments, attendance and grades.
 - Primary keys, foreign keys, UNIQUE constraints and CHECK constraints.
-- One trigger automatically calculates total marks, letter grade and grade point when a grade row is inserted.
-- Three reporting views:
-  - `vw_student_attendance_summary`
-  - `vw_low_attendance_alert` (below 75%)
-  - `vw_student_grade_report`
-- Credit-weighted SGPA query.
+- A trigger automatically calculates total marks, letter grade and grade point.
+- Three reporting views: attendance summary, below-75% attendance alert and grade report.
+- Credit-weighted SGPA calculation.
+- PHP dashboard to view records, enter attendance and submit marks.
 
 ## Technology
 - MySQL Community Server 8.0
+- PHP 8+ with PDO MySQL
+- XAMPP (Apache and MySQL)
 - MySQL Workbench 8.0 or MySQL CLI
-- SQL (DDL, DML and DQL), views and triggers
-- InnoDB storage engine
+- HTML and CSS
 
 ## Project structure
 ```
-database/schema.sql       - database and seven table definitions
-triggers/grade_trigger.sql - automatic grade calculation trigger
-data/sample_data.sql      - sample department, faculty, student, course and academic data
-views/reports.sql         - three analytical views
-queries/sgpa.sql          - weighted SGPA query and useful report queries
-run_all.sql               - master script (run files in the order below)
+database/schema.sql
+triggers/grade_trigger.sql
+data/sample_data.sql
+views/reports.sql
+queries/sgpa.sql
+frontend/index.php
+frontend/config.php
+frontend/style.css
+frontend/README.md
+run_all.sql
 ```
 
-## Setup
-1. Install and start MySQL Server 8.0.
+## Database setup
+1. Start MySQL Server.
 2. Open MySQL Workbench or the MySQL command-line client.
 3. Execute these files in order:
    1. `database/schema.sql`
@@ -37,18 +40,15 @@ run_all.sql               - master script (run files in the order below)
    3. `data/sample_data.sql`
    4. `views/reports.sql`
    5. `queries/sgpa.sql`
-4. Run `SHOW TABLES;` to verify the seven tables.
+4. Run `SHOW TABLES;` to verify the tables.
 
-> Run the scripts in the listed order. The sample data is for demonstration and can be replaced with institution-approved records.
+## Run the PHP frontend with XAMPP
+1. Copy the project folder into `C:\xampp\htdocs\Digital-Attendance-and-Grading-System-project`.
+2. Start **Apache** and **MySQL** from the XAMPP Control Panel.
+3. Open `frontend/config.php` and verify the database name and MySQL username/password. The default XAMPP configuration is host `127.0.0.1`, database `digital_attendance_grading`, user `root`, blank password.
+4. Open `http://localhost/Digital-Attendance-and-Grading-System-project/frontend/` in your browser.
 
-## Example queries
-```sql
-USE digital_attendance_grading;
-
-SELECT * FROM vw_student_attendance_summary;
-SELECT * FROM vw_low_attendance_alert;
-SELECT * FROM vw_student_grade_report;
-```
+The frontend reads dashboard totals and reports from MySQL, inserts attendance and marks using PDO prepared statements, and relies on the database trigger to calculate grades.
 
 ## Grade scale
 | Total marks | Letter grade | Grade point |
@@ -61,11 +61,8 @@ SELECT * FROM vw_student_grade_report;
 | 40–49.99 | D | 5.0 |
 | Below 40 | F | 0.0 |
 
-## Notes
+## Important notes
 - Attendance status values are `Present`, `Absent` and `Late`.
 - Present and Late count as attended classes in the attendance summary.
-- A student-course-date combination cannot be entered more than once.
-- Mid-semester, assignment and end-semester marks are limited to 20, 10 and 70 respectively.
-
-## Academic context
-Prepared as a CS-502 Database Management System mini project. The implementation intentionally stays in the database layer; it does not claim to be a web application.
+- Sample records are demonstration data, not verified institutional records.
+- This frontend is intended for a local academic demonstration. It does not implement authentication, role-based access or CSRF protection and is not production-ready.
