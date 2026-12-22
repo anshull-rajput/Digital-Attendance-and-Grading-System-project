@@ -1,0 +1,14 @@
+-- MySQL Workbench note:
+-- Execute the following scripts in order using File > Open SQL Script:
+-- 1. database/schema.sql
+-- 2. triggers/grade_trigger.sql
+-- 3. data/sample_data.sql
+-- 4. views/reports.sql
+-- 5. queries/sgpa.sql
+--
+-- MySQL source commands (run from the repository root in mysql CLI):
+-- SOURCE database/schema.sql;
+-- SOURCE triggers/grade_trigger.sql;
+-- SOURCE data/sample_data.sql;
+-- SOURCE views/reports.sql;
+-- SOURCE queries/sgpa.sql;
